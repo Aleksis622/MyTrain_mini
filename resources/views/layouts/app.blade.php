@@ -1,38 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyTrain</title>
-
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<script>
-     
-(function () {
-    const stored = localStorage.getItem('theme')
-
-    if (stored === 'dark' ||
-        (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark')
-    } else {
-        document.documentElement.classList.remove('dark')
-    }
-})();
-</script>
-
-@vite(['resources/css/app.css','resources/js/app.js'])
-
+    <meta charset="UTF-8">
+    <title>MyTrain</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
 
-@include('components.navbar')
+   
+    <div id="themeOverlay" class="theme-transition-overlay"></div>
 
-<main class="max-w-6xl mx-auto p-6">
-@yield('content')
-</main>
+    @include('components.navbar')
+
+    <main class="pt-20">
+        @yield('content')
+    </main>
 
 </body>
 </html>
