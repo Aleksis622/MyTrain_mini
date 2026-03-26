@@ -14,7 +14,7 @@
 
 <div
     class="trainCard card-glass animate-fadeIn p-6 rounded-2xl shadow-md hover:shadow-xl transform transition-all duration-300"
-    data-station="{{ strtolower($train->departure_station) }}"
+    data-station="{{ strtolower($train->arrival_station) }}"
     data-weekday="{{ strtolower($train->weekday) }}"
     data-time="{{ $departureShort }}">
 
